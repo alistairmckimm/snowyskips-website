@@ -585,7 +585,7 @@ mains['property-clean-outs'] = f'''<section style="background: #F5F2EC">
 <div style="font-weight: 700; letter-spacing: 2px; font-size: 14px; color: #4F7230">PROPERTY CLEAN-OUTS &amp; CLEANING</div>
 <h1 style="{HS}; font-size: 42px; line-height: 1.1; margin: 10px 0 0 0">Cleared out, cleaned up and ready to sell, lease or move in.</h1>
 <p style="margin: 16px 0 0 0; font-size: 20px">We clear the whole property, take everything away, then clean it inside and out. One local crew from start to finish, with the bins, trucks, pressure washers and elevated work platform to do the lot.</p>
-<p style="margin: 14px 0 0 0; font-size: 20px"><strong>Selling?</strong> An empty, spotless, fresh-looking property photographs better, shows better at inspections and helps you get the highest possible return when it sells.</p>
+<p style="margin: 14px 0 0 0; font-size: 20px"><strong>Selling?</strong> An empty, spotless, fresh-looking property photographs better, shows better at inspections and helps you get the highest possible return when it sells. Generally, the extra you get on the sale far outweighs the cost of the clean-out and clean.</p>
 {_CTA}
 </div>
 </section>
