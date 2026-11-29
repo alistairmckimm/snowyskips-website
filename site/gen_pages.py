@@ -25,13 +25,15 @@ def _labour_menu(pre):
             f'<a href="{pre}#insurance-accident-clean-ups" style="{a}">Insurance &amp; accident clean-ups</a>'
             f'<a href="{pre}#farm-commercial-clean-ups" style="{a}">Farm &amp; commercial clean-ups</a>'
             f'<a href="{pre}#concrete-removal" style="{a}">Concrete removal &amp; disposal</a>'
+            f'<a href="{pre}#property-clean-outs" style="{a}">Property clean-outs &amp; cleaning</a>'
             f'<a href="{pre}#deceased-estate-clean-outs" style="{a}">Deceased estate &amp; pre-sale clean-outs</a>'
+            f'<a href="{pre}#end-of-build-cleaning" style="{a}">End-of-build cleaning</a>'
             f'<a href="{pre}#single-item-pickup" style="{a}">Single item pickups</a></div></details>')
 _LH = '<a href="#labour-hire" style="color: #1f1f1f; text-decoration: none; padding: 10px 0">Labour Hire</a>'
 assert header.count(_LH) == 1
 header = header.replace(_LH, _labour_menu(''), 1)
 _FL = '<a href="#labour-hire" style="color: #e8e2d9">Labour Hire</a>'
-if _FL in footer: footer = footer.replace(_FL, _FL + '<br><a href="#insurance-accident-clean-ups" style="color: #e8e2d9">Insurance &amp; accident clean-ups</a><br><a href="#farm-commercial-clean-ups" style="color: #e8e2d9">Farm &amp; commercial clean-ups</a><br><a href="#concrete-removal" style="color: #e8e2d9">Concrete removal</a><br><a href="#deceased-estate-clean-outs" style="color: #e8e2d9">Deceased estate clean-outs</a>', 1)
+if _FL in footer: footer = footer.replace(_FL, _FL + '<br><a href="#insurance-accident-clean-ups" style="color: #e8e2d9">Insurance &amp; accident clean-ups</a><br><a href="#farm-commercial-clean-ups" style="color: #e8e2d9">Farm &amp; commercial clean-ups</a><br><a href="#concrete-removal" style="color: #e8e2d9">Concrete removal</a><br><a href="#deceased-estate-clean-outs" style="color: #e8e2d9">Deceased estate clean-outs</a><br><a href="#property-clean-outs" style="color: #e8e2d9">Property clean-outs &amp; cleaning</a><br><a href="#end-of-build-cleaning" style="color: #e8e2d9">End-of-build cleaning</a>', 1)
 footer = footer.replace('<a href="#landfill-costs" style="color: #e8e2d9">Landfill Costs</a>',
     '<a href="#landfill-costs" style="color: #e8e2d9">Landfill Costs</a><br><a href="#faq" style="color: #e8e2d9">FAQs</a><br><a href="#illegal-dumping" style="color: #e8e2d9">Report illegal dumping</a>', 1)
 
@@ -306,6 +308,7 @@ mains['deceased-estate-clean-outs'] = f'''<section style="background: #F5F2EC">
 <li>Bins, trucks and machinery for big properties and farms</li>
 </ul>
 <p style="{P}">Family interstate? We can work with the executor, solicitor or real estate agent, send photo updates as we go, and hand the keys back when we're done.</p>
+<p style="{P}">Smoke-stained walls, a hoarder clean-out, or the outside needing a wash? See <a href="#property-clean-outs">property clean-outs &amp; cleaning</a> for everything we can do to get the property ready to sell.</p>
 <h2 style="{H2}">Selling the property? Pay from the settlement</h2>
 <p style="{P}">If the property is being sold, you don't need to find the money up front. We can do the clean-out now and be <strong>paid from the sale at settlement</strong>: our invoice goes to the conveyancer or solicitor with the settlement figures. <strong>It's the same price as paying up front, with no extra charge for waiting.</strong> This needs a short written agreement signed by the executor or owner before we start. Just ask when you call.</p>
 <p style="{P}">This works for any home being cleared for sale, not just deceased estates.</p>
@@ -566,7 +569,121 @@ mains['illegal-dumping'] = f'''<section style="background: #F5F2EC">
 </section>'''
 PAGES.append('illegal-dumping')
 
+# ---------- Property clean-outs & cleaning + End-of-build cleaning (Al 29 Nov) ----------
+_CTA = '<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px"><a href="tel:0408632007" style="background: #4F7230; color: #fff; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 8px">Call 0408 632 007</a><a href="#contact" style="background: #fff; color: #52372A; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 8px; border: 2px solid #52372A">Get a quote</a></div>'
+_CARD = 'background: #ffffff; border: 1px solid #e4e0d8; border-radius: 10px; padding: 18px 20px'
+_CH = HS + '; font-size: 20px; margin: 0'
+_CP = 'margin: 8px 0 0 0; font-size: 17px; line-height: 1.55'
+_GRID = 'display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 18px'
+_UL = 'margin: 14px 0 0 0; padding-left: 22px; font-size: 18px; line-height: 1.7'
+_NOTE = 'margin: 24px 0 0 0; background: #F5F2EC; border-left: 4px solid #4F7230; border-radius: 6px; padding: 14px 18px; font-size: 17px; line-height: 1.55'
+def _fig(src, alt, cap, ratio='4 / 3'):
+    return f'<figure style="flex: 1 1 300px; min-width: 0; margin: 0"><img src="/img/{src}" alt="{alt}" loading="lazy" style="width: 100%; aspect-ratio: {ratio}; object-fit: cover; border-radius: 10px; display: block"><figcaption style="font-size: 15px; color: #555555; margin-top: 6px">{cap}</figcaption></figure>'
+
+mains['property-clean-outs'] = f'''<section style="background: #F5F2EC">
+<div style="max-width: 860px; margin: 0 auto; padding: 56px 24px">
+<div style="font-weight: 700; letter-spacing: 2px; font-size: 14px; color: #4F7230">PROPERTY CLEAN-OUTS &amp; CLEANING</div>
+<h1 style="{HS}; font-size: 42px; line-height: 1.1; margin: 10px 0 0 0">Cleared out, cleaned up and ready to sell, lease or move in.</h1>
+<p style="margin: 16px 0 0 0; font-size: 20px">We clear the whole property, take everything away, then clean it inside and out. One local crew from start to finish, with the bins, trucks, pressure washers and elevated work platform to do the lot.</p>
+<p style="margin: 14px 0 0 0; font-size: 20px"><strong>Selling?</strong> An empty, spotless, fresh-looking property photographs better, shows better at inspections and helps you get the highest possible return when it sells.</p>
+{_CTA}
+</div>
+</section>
+<section style="max-width: 1000px; margin: 0 auto; padding: 8px 24px 56px 24px">
+<h2 style="{H2}">Clean-outs we do</h2>
+<div style="{_GRID}">
+<div style="{_CARD}"><h3 style="{_CH}">Deceased estates</h3><p style="{_CP}">Handled with care. Personal papers, photos and valuables set aside for the family. Option to <a href="#deceased-estate-clean-outs">pay from the sale at settlement</a>.</p></div>
+<div style="{_CARD}"><h3 style="{_CH}">Getting ready to sell</h3><p style="{_CP}">Clear the clutter, clean it top to bottom and tidy the yard, so the property photographs well and sells for more.</p></div>
+<div style="{_CARD}"><h3 style="{_CH}">End of lease &amp; trashed rentals</h3><p style="{_CP}">Rubbish and anything left behind cleared, then the property cleaned. Selling once the tenants are out? We get it ready to photograph and list for the best price.</p></div>
+<div style="{_CARD}"><h3 style="{_CH}">Hoarder clean-outs</h3><p style="{_CP}">Discreet and non-judgemental, at a pace that works for the person and the family.</p></div>
+<div style="{_CARD}"><h3 style="{_CH}">Downsizing &amp; moving</h3><p style="{_CP}">Moving into something smaller or into care? We clear what isn't going and leave the old place clean.</p></div>
+<div style="{_CARD}"><h3 style="{_CH}">Sheds, yards &amp; farms</h3><p style="{_CP}">Sheds, garages and paddocks full of years of stuff, with machines for the big jobs. See <a href="#farm-commercial-clean-ups">farm &amp; commercial clean-ups</a>.</p></div>
+</div>
+<h2 style="{H2}">Then we clean it</h2>
+<p style="{P}">Once it's empty, our crew cleans the property so it's ready for the next step.</p>
+<ul style="{_UL}">
+<li><strong>Inside:</strong> walls, skirtings, doors, cupboards, kitchens, bathrooms and hard floors</li>
+<li><strong>Windows</strong> inside and out, including frames and tracks</li>
+<li><strong>Pressure washing:</strong> driveways, paths, paving, patios, decks and outside walls</li>
+<li><strong>Gutters and roof areas</strong> within reach of our elevated work platform (EWP)</li>
+<li><strong>Yard and garden tidy-up,</strong> green waste taken away</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px">{_fig('cb0e2c4338.jpg', 'Snowy Skips crew member pressure-washing a cleared side yard', 'Pressure-washing a side yard after the clean-out')}{_fig('45b7a3559c.jpg', 'Excavator with a grab loading old mattresses onto a Snowy Skips truck', 'Clearing old mattresses and bedding with the grab')}{_fig('7cc5e80bf4.jpg', 'Trailer-mounted elevated work platform set up beside a stone building', 'Our EWP gets us up to gutters and high windows')}</div>
+<h2 style="{H2}">Get the best return at sale</h2>
+<p style="{P}">Buyers judge a property in the first few seconds of the photos and the inspection. Clutter, grime, a dirty driveway or smoke-stained walls can cost you far more on the sale price than the clean-out costs. That's why we treat every pre-sale and end-of-lease clean-out as getting the property ready for market. Where people have smoked inside, or the place has been let go, we wash down the walls and ceilings and can organise painting through local painters, so the place looks fresh and is worth more when it goes to market. One contact for the clean-out, the clean and the painting.</p>
+<div style="{_NOTE}"><strong>Our cleaning comes with a clean-out.</strong> We clean properties we've cleared out ourselves, so the whole job runs as one project. We don't offer cleaning on its own, and we don't do carpet cleaning.</div>
+<h2 style="{H2}">How it works</h2>
+<ol style="{_UL}">
+<li><strong>Show us the job.</strong> Text photos to <a href="tel:0408632007">0408 632 007</a>, or we can walk through the property with you, the agent or the executor.</li>
+<li><strong>Get one price</strong> for the clean-out, the cleaning and anything else the property needs.</li>
+<li><strong>We clear it out.</strong> Bins, trucks and crew. Good items go to our <a href="#too-good-to-tip">Too Good to Tip Giveaways</a> or to charity instead of landfill.</li>
+<li><strong>We clean it,</strong> inside and out, and tidy the yard.</li>
+<li><strong>Hand-back.</strong> Photos of the finished job, the weighbridge dockets and an itemised invoice, and the keys back to whoever needs them.</li>
+</ol>
+<h2 style="{H2}">Before we start</h2>
+<ul style="{_UL}">
+<li>Take out anything the family or owner wants to keep, or tell us what to set aside.</li>
+<li>Look for important papers, keys, jewellery and photos first, or ask us to put anything like that aside as we go.</li>
+<li>Tell us what stays with the property: appliances, curtains, garden sheds.</li>
+<li>Keep the power and water on, so we can clean and pressure wash.</li>
+</ul>
+<h2 style="{H2}">For real estate agents, property managers and solicitors</h2>
+<p style="{P}">One local contractor for the clean-out, the rubbish, the cleaning and the yard, across the whole Snowy Monaro. We can collect keys from your office, send photo updates as we go, and invoice the owner or the estate. If the property is being sold, the owner or executor can <a href="#deceased-estate-clean-outs">pay from the sale at settlement</a>, at the same price as paying up front.</p>
+<p style="{P}">You'll deal with Al, the owner, directly: <a href="tel:0408632007">0408 632 007</a> or <a href="mailto:bookings@snowyskips.com.au">bookings@snowyskips.com.au</a>.</p>
+<h2 style="{H2}">Common questions</h2>
+<details style="margin-top: 14px; font-size: 18px"><summary style="cursor: pointer; font-weight: 700">Do we need to be there?</summary><p style="{P}">No. Plenty of families live interstate. We can pick up the keys from the agent or solicitor, send photos as we go and hand the keys back at the end.</p></details>
+<details style="margin-top: 14px; font-size: 18px"><summary style="cursor: pointer; font-weight: 700">Can you just do the cleaning?</summary><p style="{P}">Our cleaning is part of our clean-out projects, so we clean properties we've cleared ourselves. We don't take on cleaning-only jobs.</p></details>
+<details style="margin-top: 14px; font-size: 18px"><summary style="cursor: pointer; font-weight: 700">Do you clean carpets?</summary><p style="{P}">No, we don't do carpet cleaning. We can take old carpet and underlay away if it's being replaced.</p></details>
+<details style="margin-top: 14px; font-size: 18px"><summary style="cursor: pointer; font-weight: 700">What happens to everything you take?</summary><p style="{P}">Good items go to locals through our Too Good to Tip Giveaways or to charity. Scrap metal goes to the recycler. The rest is weighed at the landfill and you get the dockets. See <a href="#tracking">waste tracking</a>.</p></details>
+{_CTA}
+</section>'''
+PAGES.append('property-clean-outs')
+
+mains['end-of-build-cleaning'] = f'''<section style="background: #F5F2EC">
+<div style="max-width: 860px; margin: 0 auto; padding: 56px 24px">
+<div style="font-weight: 700; letter-spacing: 2px; font-size: 14px; color: #4F7230">END-OF-BUILD CLEANING</div>
+<h1 style="{HS}; font-size: 42px; line-height: 1.1; margin: 10px 0 0 0">Bins, site clean-up and the final builders' clean. One contractor, ready for handover.</h1>
+<p style="margin: 16px 0 0 0; font-size: 20px">We look after the rubbish from the first skip bin to the last offcut, then clean the building inside and out, so you can hand over the keys without chasing another trade.</p>
+{_CTA}
+</div>
+</section>
+<section style="max-width: 1000px; margin: 0 auto; padding: 8px 24px 56px 24px">
+<h2 style="{H2}">During the build</h2>
+<ul style="{_UL}">
+<li>Skip bins, or a <a href="#pricing">permanent bin</a> emptied whenever you need it</li>
+<li>Rough cleans and site tidy-ups between trades</li>
+<li>Labourers to load bins and keep the site safe and clear</li>
+<li>Every load weighed and tracked, with dockets for your records</li>
+</ul>
+<h2 style="{H2}">At the end of the build</h2>
+<div style="{_GRID}">
+<div style="{_CARD}"><h3 style="{_CH}">Final site clean-up</h3><p style="{_CP}">Remaining rubbish, offcuts and packaging cleared and carted away. Yard and driveway left tidy.</p></div>
+<div style="{_CARD}"><h3 style="{_CH}">Inside clean</h3><p style="{_CP}">Builders' dust off every surface: walls, skirtings, doors, cupboards, benches, kitchens, bathrooms and hard floors.</p></div>
+<div style="{_CARD}"><h3 style="{_CH}">Windows</h3><p style="{_CP}">All windows inside and out, including frames, tracks and sills.</p></div>
+<div style="{_CARD}"><h3 style="{_CH}">Pressure washing</h3><p style="{_CP}">Driveways, paths, paving, patios, decks and outside walls washed down.</p></div>
+<div style="{_CARD}"><h3 style="{_CH}">Gutters &amp; roof areas</h3><p style="{_CP}">Offcuts, screws and debris cleared from gutters and roof areas within reach of our elevated work platform (EWP).</p></div>
+<div style="{_CARD}"><h3 style="{_CH}">Ready for handover</h3><p style="{_CP}">Photos of the finished job for you and your client.</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px">{_fig('094ee247f3.jpg', 'Snowy Skips crew member in hi-vis sweeping loose stone on a new car park', 'Final sweep on a new car park')}{_fig('cb0e2c4338.jpg', 'Snowy Skips crew member pressure-washing a cleared side yard', 'Pressure-washing paths and paving')}{_fig('7cc5e80bf4.jpg', 'Trailer-mounted elevated work platform set up beside a stone building', 'Our EWP for gutters and high windows')}</div>
+<h2 style="{H2}">Why one contractor</h2>
+<ul style="{_UL}">
+<li>No gap between the rubbish going and the cleaners arriving, and no finger-pointing over who left the mess</li>
+<li>Waste tracking and weighbridge dockets for your environmental reporting and ISO 14001</li>
+<li>The same safety, quality and environmental systems we use on our McKimm Civil construction sites, with $20 million public liability insurance</li>
+<li>Homes, multi-unit projects, lodges and commercial buildings across the Snowy Monaro</li>
+</ul>
+<div style="{_NOTE}"><strong>Our builders' cleans come with our bins and site clean-up.</strong> We clean the projects we've been looking after, so the whole job runs as one. We don't do carpet cleaning.</div>
+<h2 style="{H2}">Pricing</h2>
+<p style="{P}">Priced per project, depending on the size of the building, the number of windows, how much outside area there is to wash and how high we need to go. Send us the plans or a few photos and your handover date, and we'll quote the bins, the site clean-up and the final clean together.</p>
+{_CTA}
+</section>'''
+PAGES.append('end-of-build-cleaning')
+
 META = {
+ 'property-clean-outs': ('Property Clean-Outs & Cleaning | Pre-Sale, End of Lease & Hoarder | Snowy Monaro | Snowy Skips',
+   'Property clean-outs and cleaning across the Snowy Monaro to get the best return at sale: deceased estates, pre-sale, end of lease, hoarder clean-outs. Windows, pressure washing, gutters, walls and painting organised.'),
+ 'end-of-build-cleaning': ('End-of-Build & Builders Cleaning | Site Clean-Ups | Snowy Monaro | Snowy Skips',
+   'Skip bins, site clean-ups and the final builders\' clean from one contractor: inside clean, windows inside and out, pressure washing and gutters. Homes, lodges and commercial builds across the Snowy Monaro.'),
  'illegal-dumping': ('Report Illegal Dumping | Dob in a Dumper | Snowy Monaro | Snowy Skips',
    'How to report illegal dumping in the Snowy Monaro: NSW EPA 131 555, RIDonline, council 1300 345 345 and EPA Victoria 1300 372 842. Plus how to pick an honest waste operator, what to check before anyone carts your asbestos, and how we track every load.'),
  'safe-loading': ('Loading Your Skip Bin Safely | Safety Checklist & Manual Handling | Snowy Skips',
@@ -708,3 +825,31 @@ for fn in glob.glob(OUT + '**/index.html', recursive=True):
     if '>Book a pickup</a>' not in s and _BOOK_HDR in s:
         s = s.replace(_BOOK_HDR, _PICKUP_HDR + _BOOK_HDR, 1); open(fn, 'w').write(s); _n += 1
 print('pickup buttons added:', _n)
+# ---------- Home hero: Google rating under the buttons (Al 29 Nov, competitor review; real figures only) ----------
+_HERO_BTNS_END = 'Get a Quote to Load It</a>\n</div>'
+_STARS = ('\n<a href="https://g.page/r/CVmI479DHoovEAE" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; color: #1f1f1f; text-decoration: none; font-size: 17px">'
+          '<span style="color: #E8A317; font-size: 20px; letter-spacing: 1px" aria-hidden="true">★★★★★</span>'
+          '<span><strong>5.0 on Google</strong> · read our reviews</span></a>')
+_h = open(OUT + 'index.html').read()
+if 'read our reviews</span>' not in _h:
+    assert _h.count(_HERO_BTNS_END) == 1
+    _h = _h.replace(_HERO_BTNS_END, _HERO_BTNS_END + _STARS, 1)
+    open(OUT + 'index.html', 'w').write(_h)
+# ---------- Sticky Call / Text / Book bar on phones (Al 29 Nov) ----------
+_MB_CSS = ('<style>.mbar{display:none}@media (max-width:767px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;'
+           'background:#ffffff;border-top:1px solid #e4e0d8;box-shadow:0 -4px 16px rgba(0,0,0,.10);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}'
+           '.mbar a{flex:1;text-align:center;font-weight:700;font-size:16px;text-decoration:none;padding:12px 4px;border-radius:8px}'
+           'body{padding-bottom:76px}'
+           'header a[title^="Text photos"]{display:none !important}'
+           'header a[href="/pickup/"],header a[href="/book/"]{padding:9px 12px !important}}</style>')
+_MB = ('<nav class="mbar" aria-label="Quick contact">'
+       '<a href="tel:0408632007" style="background:#52372A;color:#fff">Call</a>'
+       f'<a href="{_SMS}" style="background:#fff;color:#52372A;border:2px solid #52372A">Text photos</a>'
+       '<a href="/book/" style="background:#4F7230;color:#fff">Book a Skip</a></nav>')
+_n = 0
+for fn in glob.glob(OUT + '**/index.html', recursive=True):
+    s = open(fn).read()
+    if 'class="mbar"' in s or '</body>' not in s or '</head>' not in s: continue
+    s = s.replace('</head>', _MB_CSS + '\n</head>', 1).replace('</body>', _MB + '\n</body>', 1)
+    open(fn, 'w').write(s); _n += 1
+print('mobile bars added:', _n)
