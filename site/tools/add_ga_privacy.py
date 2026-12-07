@@ -51,3 +51,32 @@ print('GA added:', n_ga, '| footer links:', n_ft, '| no <head> (redirect stubs):
 sm = os.path.join(REPO,'sitemap.xml'); t = open(sm).read()
 if '/privacy/' not in t:
     t = t.replace('</urlset>', '<url><loc>https://snowyskips.com.au/privacy/</loc></url>\n</urlset>'); open(sm,'w').write(t)
+
+# Lead tracking events for Google Analytics (added 7 Dec 2026)
+TRACK = """<script id="ss-lead-tracking">
+(function(){
+  function ev(n,p){ try{ if(window.gtag) gtag('event',n,p||{}); }catch(e){} }
+  function v(id){ var el=document.getElementById(id); return el && el.value && el.value.trim(); }
+  document.addEventListener('click',function(e){
+    var a=e.target && e.target.closest ? e.target.closest('a[href],button') : null; if(!a) return;
+    var h=a.getAttribute('href')||'', where={page_path:location.pathname};
+    if(/^tel:/i.test(h)) ev('phone_call',where);
+    else if(/^sms:/i.test(h)) ev('text_message',where);
+    else if(/^mailto:/i.test(h)) ev('email_click',where);
+    else if((a.id==='bySms'||a.id==='byEmail') && v('addr') && v('town') && v('name') && v('phone'))
+      ev('pickup_request',{page_path:location.pathname, method:a.id==='bySms'?'sms':'email'});
+  },true);
+  var done=document.getElementById('bk-done');
+  if(done && window.MutationObserver){ var sent=false;
+    new MutationObserver(function(){ if(!sent && done.style.display==='block'){ sent=true; ev('booking_request',{page_path:location.pathname}); } })
+      .observe(done,{attributes:true,attributeFilter:['style']}); }
+})();
+</script>
+"""
+n_tr = 0
+for f in sorted(glob.glob(os.path.join(REPO,'**/*.html'), recursive=True)):
+    if '/.git/' in f: continue
+    s = open(f).read()
+    if 'G-ZTZHMGH89W' in s and 'ss-lead-tracking' not in s and '</body>' in s:
+        i = s.rfind('</body>'); s = s[:i] + TRACK + s[i:]; open(f,'w').write(s); n_tr += 1
+print('lead tracking added:', n_tr)
