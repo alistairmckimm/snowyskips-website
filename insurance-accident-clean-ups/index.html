@@ -162,5 +162,24 @@ img{max-width:100%}
 })();
 </script>
 <nav class="mbar" aria-label="Quick contact"><a href="tel:0408632007" style="background:#52372A;color:#fff">Call</a><a href="sms:0408632007?&amp;body=Hi%20Snowy%20Skips%2C%20here%20are%20some%20photos%20for%20a%20quote.%20Location%3A%20" style="background:#fff;color:#52372A;border:2px solid #52372A">Text photos</a><a href="/book/" style="background:#4F7230;color:#fff">Book a Skip</a></nav>
+<script id="ss-lead-tracking">
+(function(){
+  function ev(n,p){ try{ if(window.gtag) gtag('event',n,p||{}); }catch(e){} }
+  function v(id){ var el=document.getElementById(id); return el && el.value && el.value.trim(); }
+  document.addEventListener('click',function(e){
+    var a=e.target && e.target.closest ? e.target.closest('a[href],button') : null; if(!a) return;
+    var h=a.getAttribute('href')||'', where={page_path:location.pathname};
+    if(/^tel:/i.test(h)) ev('phone_call',where);
+    else if(/^sms:/i.test(h)) ev('text_message',where);
+    else if(/^mailto:/i.test(h)) ev('email_click',where);
+    else if((a.id==='bySms'||a.id==='byEmail') && v('addr') && v('town') && v('name') && v('phone'))
+      ev('pickup_request',{page_path:location.pathname, method:a.id==='bySms'?'sms':'email'});
+  },true);
+  var done=document.getElementById('bk-done');
+  if(done && window.MutationObserver){ var sent=false;
+    new MutationObserver(function(){ if(!sent && done.style.display==='block'){ sent=true; ev('booking_request',{page_path:location.pathname}); } })
+      .observe(done,{attributes:true,attributeFilter:['style']}); }
+})();
+</script>
 </body>
 </html>
