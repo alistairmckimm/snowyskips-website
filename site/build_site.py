@@ -57,6 +57,9 @@ header2 = allhtml[:len(header)]
 doc = f'''<!doctype html>
 <html lang="en-AU">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTZHMGH89W"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-ZTZHMGH89W');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snowy Skips — Skip Bins, Equipment &amp; Labour Hire | Snowy Monaro</title>

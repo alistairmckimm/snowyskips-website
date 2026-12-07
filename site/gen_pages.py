@@ -853,3 +853,7 @@ for fn in glob.glob(OUT + '**/index.html', recursive=True):
     s = s.replace('</head>', _MB_CSS + '\n</head>', 1).replace('</body>', _MB + '\n</body>', 1)
     open(fn, 'w').write(s); _n += 1
 print('mobile bars added:', _n)
+
+# Google Analytics tag, /privacy/ page and footer Privacy link (added 7 Dec 2026)
+import subprocess as _sp, sys as _sys
+_sp.run([_sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools', 'add_ga_privacy.py'), OUT], check=True)
