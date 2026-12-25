@@ -105,5 +105,35 @@ for town, zk in ALL:
 # sitemap + robots
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u}</loc></url>\n' for u in [SITE + '/'] + pages) + '</urlset>\n'
 open(OUT + 'sitemap.xml', 'w').write(sm)
-open(OUT + 'robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
+ROBOTS = f'''# Snowy Skips - snowyskips.com.au
+# Search engines and AI search assistants are welcome.
+# AI model training crawlers are not.
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: cohere-training-data-crawler
+User-agent: cohere-ai
+User-agent: Diffbot
+User-agent: Omgilibot
+User-agent: omgili
+User-agent: Timpibot
+User-agent: ImagesiftBot
+User-agent: AI2Bot
+User-agent: Ai2Bot-Dolma
+User-agent: PanguBot
+User-agent: FacebookBot
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: {SITE}/sitemap.xml
+'''
+open(OUT + 'robots.txt', 'w').write(ROBOTS)
 print(len(pages), 'town pages')
