@@ -12,11 +12,23 @@ fix = lambda h: re.sub(r'href="#', 'href="/#', h).replace('src="img/', 'src="/im
 header, footer = fix(header), fix(footer)
 IMG = {'alpine': '57286e8b8b.jpg', 'cooma': 'f9142da17d.jpg', 'z1': 'ab8d45f698.jpg', 'z2': 'f9142da17d.jpg', 'z3': 'b41b59f532.jpg', 'quote': 'f9142da17d.jpg'}
 avail = set(os.listdir(OUT + 'img'))
+# Per-town hero photo (file in site/extra_img, copied to img/ by gen_pages.py): (file, alt, caption, object-position)
+TOWN_IMG = {'Delegate': ('delegate-auction-cleanup.webp',
+    'Snowy Skips bin loaded with waste after a clearing auction near Delegate, with buyers\' trucks behind',
+    "Near Delegate: we're picking up all the waste after an auction while everyone collects the equipment they've bought.",
+    'center 72%')}
 H = "font-family: 'Sora', sans-serif; font-weight: 800; color: #52372A"
 pages = []
 for town, zk in ALL:
     z = ZONES[zk]; s = slug(town); st = STATE.get(town, 'NSW')
     img = IMG[zk] if IMG[zk] in avail else 'ab8d45f698.jpg'
+    t_img = TOWN_IMG.get(town)
+    if t_img:
+        hero = (f'<figure style="flex: 1 1 420px; min-width: 0; margin: 0"><img src="/img/{t_img[0]}" alt="{t_img[1]}" '
+                f'style="width: 100%; height: 360px; object-fit: cover; object-position: {t_img[3]}; border-radius: 10px; display: block">'
+                f'<figcaption style="margin-top: 8px; font-size: 14px; color: #555">{t_img[2]}</figcaption></figure>')
+    else:
+        hero = f'<img src="/img/{img}" alt="Snowy Skips truck and skip bin" style="flex: 1 1 420px; min-width: 0; width: 100%; height: 360px; object-fit: cover; border-radius: 10px; display: block">'
     title = f'Skip Bin Hire {town} | Rubbish Removal {town} | Snowy Skips'
     if z['prices']:
         desc = f'Skip bin hire in {town}, {st} from {z["prices"][0]} inc GST (2 m³, up to 7 days, plus landfill). Rubbish removal, bin loading, equipment and labour hire. Local, based in Berridale.'
@@ -43,7 +55,7 @@ for town, zk in ALL:
 <p style="margin: 10px 0 0 0; font-size: 17px; color: #444">{z["note"]}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px"><a href="tel:0408632007" style="background: #4F7230; color: #fff; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 8px">Call 0408 632 007</a><a href="/#contact" style="background: #fff; color: #52372A; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 8px; border: 2px solid #52372A">Get a quote</a></div>
 </div>
-<img src="/img/{img}" alt="Snowy Skips truck and skip bin" style="flex: 1 1 420px; min-width: 0; width: 100%; height: 360px; object-fit: cover; border-radius: 10px; display: block">
+{hero}
 </div>
 </section>
 <section style="max-width: 1240px; margin: 0 auto; padding: 16px 24px 48px 24px">
