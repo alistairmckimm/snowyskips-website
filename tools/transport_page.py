@@ -22,7 +22,7 @@ cart = [
 ]
 supply = [
     ('/img/transport-aggregate.jpg', 'Stockpile of blue metal aggregate', 'Quarry products',
-     'Road base, crushed rock, aggregates, crusher dust, sand and drainage gravel, in bulk loads up to 37 tonne.'),
+     'Road base, crushed rock, aggregates, crusher dust, sand and drainage gravel, in bulk loads of 22 tonne plus.'),
     ('/img/transport-straw-bales.jpg', 'Stacked large square straw bales', 'Agricultural products',
      'Hay, straw, lucerne, stock feed and other bulk agricultural products, delivered to your gate.'),
     ('/img/transport-sand.jpg', 'Stockpiles of sand and blue metal', 'Landscape supplies',
@@ -75,7 +75,7 @@ main = f'''<main class="page active" id="page-transport">
 
 <section style="background: #52372A; color: #ffffff">
 <div style="max-width: 1240px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 14px 40px; font-weight: 700; font-size: 17px">
-<span>Drop deck with loading ramps</span><span>Loading equipment supplied if required</span><span>Friday &amp; weekend pickups in Victoria for Monday delivery in NSW</span><span>Flat top loads, strapped and tarped</span><span>Bulk loads up to 37 tonne</span><span>Fully insured cargo &amp; freight</span><span>Locally owned, based in Berridale</span>
+<span>Drop deck with loading ramps</span><span>Loading equipment supplied if required</span><span>Friday &amp; weekend pickups in Victoria for Monday delivery in NSW</span><span>Flat top loads, strapped and tarped</span><span>Bulk loads 22 tonne plus</span><span>Fully insured cargo &amp; freight</span><span>Locally owned, based in Berridale</span>
 </div>
 </section>
 
