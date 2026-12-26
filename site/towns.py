@@ -15,3 +15,17 @@ ZONES = {
 STATE = {'Cann River':'VIC','Corryong':'VIC','Walwa':'VIC','Cudgewa':'VIC','Tintaldra':'VIC','Towong':'VIC','Bendoc':'VIC'}
 def slug(t): return t.lower().replace(' ','-')
 ALL = [(t,k) for k,z in ZONES.items() for t in z['towns']]
+
+# Smaller localities (26 Dec 2026, from the Localities tab of the pricing Sheet). They get no town page of their own:
+# they're used by the /book/ town list (and the price finder) and the site's areaServed list.
+LOCALITIES = {
+ 'cooma': ['Binjura', 'Coonerang', 'Dairymans Plains', 'Dangelong', 'Middle Flat', 'Pine Valley', 'Rock Flat', 'The Brothers'],
+ 'z1': ['Arable', 'Avonside', 'Beloka', 'Billilingra', 'Bobundara', 'Buckenderra', 'Bunyan', 'Carlaminda', 'Chakola', 'Coolringdon', 'Cootralantra', 'Dry Plain', 'Frying Pan', 'Glen Fergus', 'Hill Top', 'Middlingbank', 'Murrumbucca', 'Myalla', 'Rhine Falls', 'Rocky Plain', 'Rose Valley', 'Shannons Flat', 'Springfield', 'Wambrook'],
+ 'z2': ['Ando', 'Badja', 'Bocci', 'Boco', 'Bolaro', 'Braemar Bay', 'Bullocks Flat', 'Bumbalong', 'Colinton', 'Glen Allen', 'Greenlands', 'Grosses Plain', 'Gunningrah', 'Holts Flat', 'Ingebirah', 'Ironmungy', 'Jerangle', 'Jimenbuen', 'Jincumbilly', 'Kybeyan', 'Maffra', 'Mount Cooper', 'Nimmo', 'Numbla Vale', 'Old Adaminaby', 'Paupong', 'Peak View', 'Snowy Plain', 'Steeple Flat', 'Tuross', 'Winifred'],
+ 'z3': ['Bukalong', 'Burra', 'Cambalong', 'Coolumbooka', 'Corrowong', 'Craigie', 'Creewah', 'Lords Hill', 'Merriangaah', 'Mila', 'Mount Darragh', 'Paddys Flat', 'Palarang', 'Providence Portal', 'Quidong', 'Rockton', 'Rosemeath', 'Tombong'],
+ 'alpine': ['Sawpit Creek', 'Wilsons Valley'],
+ 'quote': ['Bellbird Creek', 'Bemm River', 'Bonang', 'Bondi Forest', 'Brodribb River', 'Broken Dam', 'Buldah', 'Cabanandra', 'Cabbage Tree Creek', 'Cape Conran', 'Chandlers Creek', 'Club Terrace', 'Combienbar', 'Corringle', 'Delegate River', 'Dellicknora', 'Errinundra', 'Genoa', 'Gipsy Point', 'Gooandra', 'Goongerah', 'Gungarlin', 'Haydens Bog', 'Jarrahmond', 'Lochend', 'Mallacoota', 'Manorina', 'Maramingo Creek', 'Marlo', 'Noorinbee', 'Noorinbee North', 'Nungar', 'Nungatta', 'Nurran', 'Orbost', 'Tamboon', 'Tantangara', 'Tolbar', 'Tonghi Creek', 'Tubbut', 'Wallagaraugh', 'Wangarabell', 'Weeragua', 'Williamsdale', 'Wingan River', 'Wroxham'],
+}
+LOC_STATE = {'Williamsdale': 'ACT', 'Haydens Bog': 'VIC', 'Delegate River': 'VIC', 'Chandlers Creek': 'VIC', 'Cabanandra': 'VIC', 'Dellicknora': 'VIC', 'Noorinbee North': 'VIC', 'Buldah': 'VIC', 'Tubbut': 'VIC', 'Bonang': 'VIC', 'Noorinbee': 'VIC', 'Weeragua': 'VIC', 'Wroxham': 'VIC', 'Tonghi Creek': 'VIC', 'Goongerah': 'VIC', 'Nurran': 'VIC', 'Wallagaraugh': 'VIC', 'Wingan River': 'VIC', 'Club Terrace': 'VIC', 'Errinundra': 'VIC', 'Maramingo Creek': 'VIC', 'Genoa': 'VIC', 'Bellbird Creek': 'VIC', 'Manorina': 'VIC', 'Tamboon': 'VIC', 'Gipsy Point': 'VIC', 'Cabbage Tree Creek': 'VIC', 'Mallacoota': 'VIC', 'Wangarabell': 'VIC', 'Combienbar': 'VIC', 'Cape Conran': 'VIC', 'Bemm River': 'VIC', 'Orbost': 'VIC', 'Marlo': 'VIC', 'Brodribb River': 'VIC', 'Jarrahmond': 'VIC', 'Lochend': 'VIC', 'Corringle': 'VIC'}
+PLACES = sorted([(t,k) for k,z in ZONES.items() for t in z['towns']] + [(t,k) for k,v in LOCALITIES.items() for t in v])
+def state_of(t): return STATE.get(t) or LOC_STATE.get(t, 'NSW')

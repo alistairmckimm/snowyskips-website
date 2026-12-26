@@ -142,7 +142,7 @@ img{{max-width:100%}}
 
 if LIVE:
     import sys as _s; _s.path.insert(0,BASE + '/site')
-    from towns import ALL as _ALL, STATE as _ST, slug as _slug
+    from towns import ALL as _ALL, STATE as _ST, slug as _slug, PLACES as _PLACES, state_of as _state_of
     _lst=' · '.join(t for t,_ in _ALL)
     _links=' · '.join(f'<a href="/skip-bin-hire-{_slug(t)}/" style="color: #3d5a24">{t}</a>' for t,_ in _ALL)
     assert _lst in doc
@@ -155,7 +155,7 @@ if LIVE:
       "address":{"@type":"PostalAddress","streetAddress":"8-10 Basalt Street","addressLocality":"Berridale","addressRegion":"NSW","postalCode":"2628","addressCountry":"AU"},
       "parentOrganization":{"@type":"Organization","name":"McKimm Civil Pty Ltd"},
       "sameAs":["https://g.page/r/CVmI479DHoovEAE"],
-      "areaServed":[{"@type":"Place","name":f"{t}, {_ST.get(t,'NSW')}"} for t,_ in _ALL]}
+      "areaServed":[{"@type":"Place","name":f"{t}, {_state_of(t)}"} for t,_ in _PLACES]}
     import json as _j
     doc = doc.replace('</head>', '<script type="application/ld+json">'+_j.dumps(_ld)+'</script>\n</head>',1)
     _fl='<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px 24px 24px; font-size: 14px; line-height: 1.8; color: #cfc4b8"><strong style="color: #e8e2d9">Skip bin hire &amp; rubbish removal:</strong> ' + ' · '.join(f'<a href="/skip-bin-hire-{_slug(t)}/" style="color: #cfc4b8">{t}</a>' for t,_ in _ALL) + '</div>\n</footer>'

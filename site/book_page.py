@@ -6,7 +6,7 @@ Called from gen_pages.py after the other pages are written. Uses the About page 
   bucket booking-requests         (anon may upload only)
 """
 import json, re, html
-from towns import ZONES
+from towns import ZONES, PLACES
 
 SUPABASE_URL = 'https://aehdhirvwfawcchkynsr.supabase.co'
 SUPABASE_KEY = 'sb_publishable_AERCG0lWvzWBYP_pKrAdDA_P08ZgPJ-'   # publishable (public) key, same one the apps use
@@ -19,11 +19,11 @@ WASTE = ['General household / clean-out', 'Building or renovation waste', 'Green
 
 def zone_data():
     towns, prices = [], {}
-    for key, z in ZONES.items():
-        for t in z['towns']:
-            towns.append(t)
-            prices[t] = {'zone': z['name'], 'p': list(z['prices']) if z.get('prices') else None,
-                         'hot': list(z['hot']) if z.get('hot') else None}
+    for t, key in PLACES:          # main towns + smaller localities (towns.py)
+        z = ZONES[key]
+        towns.append(t)
+        prices[t] = {'zone': z['name'], 'p': list(z['prices']) if z.get('prices') else None,
+                     'hot': list(z['hot']) if z.get('hot') else None}
     return sorted(towns), prices
 
 
